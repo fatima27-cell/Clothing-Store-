@@ -50,11 +50,22 @@ function ProductList({ onAddToCart }) {
 
   }, [])
 
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase()) ||
-    product.category.toLowerCase().includes(search.toLowerCase())
-  )
+  const normalizedSearch = search.trim().toLowerCase()
 
+ const filteredProducts = products.filter((product) => {
+  const category = product.category.toLowerCase()
+  const name = product.name.toLowerCase()
+  if (normalizedSearch === 'men' || normalizedSearch === "men's") {
+    return category === 'men'
+  }
+  // Search only Women's products
+  if (normalizedSearch === 'women' || normalizedSearch === "women's") {
+    return category === 'women'
+  }
+  // Normal search by product name or category
+  return name.includes(normalizedSearch) ||
+         category.includes(normalizedSearch)
+})
   if (loading) {
     return (
       <p className="text-center py-5">
