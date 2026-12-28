@@ -44,24 +44,31 @@ The table contains the following fields:
 
 ## Project Folder Structure
 ```text
-Clothing Store/
-│
-├── backend/
-│   ├── admin.php
-│   ├── get_products.php
-│   └── clothing_store.sql
-│
-├── frontend/
-│   ├── public/
-│   │   └── images/
-│   ├── src/
-│   │   ├── components/
-│   │   └── pages/
-│   ├── package.json
-│   └── vite.config.js
-│
-├── .gitignore
-└── README.md
+Clothing Store
+  backend
+    - admin.php
+    - get_product.php
+    - config.php
+    - clothing_store.sql
+  fronted
+      public
+        - images
+      src
+        - component
+           - footer.jsx
+           - Navbar.jsx
+           - ProductCard.jsx
+           - ProductList.jsx
+        - pages
+           - App.css
+           - App.jsx
+           - index.css
+           - main.jsx
+        - package.json
+        - vite.config.js
+  - .gitignore
+  - README.md
+
 ```
 
 ## How to Run the Project Locally
